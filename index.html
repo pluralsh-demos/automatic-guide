@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FIRE OPS — Incident Response Game</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Fire Ops home"><span class="brand-mark">✦</span> FIRE OPS</a>
+        <div class="shift">SHIFT <span id="clock">00:00</span></div>
+        <div class="system-state"><span class="status-dot"></span> PROD CLUSTER</div>
+      </header>
+
+      <section class="dashboard">
+        <div class="title-block"><p class="eyebrow">Kubernetes incident response simulator</p><h1>KEEP THE CLUSTER<br /><em>ONLINE.</em></h1></div>
+        <div class="metrics">
+          <div class="metric"><span class="metric-label">SYSTEM HEALTH</span><div class="health-line"><strong id="health">100</strong><span>/ 100</span></div><div class="meter"><i id="healthBar"></i></div></div>
+          <div class="metric score"><span class="metric-label">SCORE</span><strong id="score">0000</strong></div>
+        </div>
+      </section>
+
+      <section class="game-frame" aria-label="Data center game map">
+        <div class="map-hud"><span><b id="incidentCount">0</b> ACTIVE INCIDENTS</span><span class="keycap">WASD</span> MOVE <span class="keycap">E</span> INTERACT <span class="mode-tag" id="modeTag">BEGINNER</span></div>
+        <div id="map" class="map">
+                    <div id="racks"></div>
+          <div id="stations"></div>
+          <div id="player" aria-label="Player"><span></span></div>
+          <div id="prompt" class="prompt">PRESS <b>E</b> TO ACCESS CONSOLE</div>
+        </div>
+        <div class="legend"><span><i class="legend-player"></i> YOU</span><span><i class="legend-fire"></i> INCIDENT</span><span><i class="legend-rack"></i> SERVER RACK</span><span class="mini-tip">TIP: Unattended fires spread to another station.</span></div>
+      </section>
+
+      <section class="incident-panel">
+        <div><p class="eyebrow">ON-CALL QUEUE</p><h2 id="queueTitle">SYSTEM NOMINAL</h2></div>
+        <div id="queueInfo" class="queue-info">Awaiting the next alert.</div>
+        <button id="startButton" class="primary">START SHIFT <span>→</span></button>
+      </section>
+    </main>
+
+    <div id="terminalOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="terminalTitle">
+      <section class="terminal">
+        <div class="terminal-head"><div><span class="terminal-live"></span> LIVE CONSOLE <small>— <span id="terminalType">INCIDENT</span></small></div><button id="closeTerminal" aria-label="Close console">×</button></div>
+        <div class="terminal-body">
+          <div class="terminal-sidebar"><span>INCIDENT</span><b id="terminalId">#000</b><span>SEVERITY</span><b id="terminalSeverity">HIGH</b><span>TIME LEFT</span><b id="terminalTimer">00s</b></div>
+          <div class="console-area"><h2 id="terminalTitle">Investigate alert</h2><p id="terminalDescription"></p><div class="terminal-output" id="terminalOutput"><span class="muted">$ waiting for command...</span></div><form id="commandForm"><span>ops@prod:~$</span><input id="commandInput" autocomplete="off" autofocus placeholder="type kubectl command..." /><button>RUN ↵</button></form><div class="hint-box"><span class="hint-step" id="hintStep">HINT</span><div id="hintText"></div></div></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="intro" class="overlay intro" role="dialog" aria-modal="true">
+      <section class="intro-card"><div class="intro-icon">✦</div><p class="eyebrow">ON-CALL TRAINING SIMULATION</p><h1>FIRE OPS</h1><p class="intro-copy">The production cluster is yours to protect. Race through the data center, diagnose incidents, and run the right Kubernetes commands before failures spread.</p><div class="control-grid"><span><b>W A S D</b> Move</span><span><b>E</b> Access console</span><span><b>ESC</b> Close console</span></div>
+        <p class="eyebrow">CHOOSE YOUR MODE</p>
+        <div class="mode-grid">
+          <button class="mode-card" data-mode="beginner"><b>BEGINNER</b><span>Learning mode. Step-by-step hints, and the exact command is shown after a few seconds. Fires burn slower.</span></button>
+          <button class="mode-card" data-mode="advanced"><b>ADVANCED</b><span>Real on-call pressure. A nudge only after a wrong command — the answer is never shown.</span></button>
+        </div></section>
+    </div>
+    <div id="gameOver" class="overlay hidden"><section class="intro-card danger"><div class="intro-icon">!</div><p class="eyebrow">CRITICAL FAILURE</p><h1>CLUSTER<br />OFFLINE</h1><p class="intro-copy">System health reached zero. Review your run and try another shift.</p><div class="final-score"><span>FINAL SCORE</span><b id="finalScore">0000</b></div><div class="over-actions"><button id="restartButton" class="primary">RESTART SHIFT <span>↻</span></button><button id="changeModeButton" class="secondary">CHANGE MODE</button></div></section></div>
+    <script src="game.js"></script>
+  </body>
+</html>

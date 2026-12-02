@@ -1,0 +1,6 @@
+.git
+.gitignore
+README.md
+helm
+node_modules
+.DS_Store

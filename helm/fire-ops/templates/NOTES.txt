@@ -1,0 +1,8 @@
+FIRE OPS is available inside the cluster at:
+
+  http://{{ include "fire-ops.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local
+
+To access it locally:
+
+  kubectl port-forward service/{{ include "fire-ops.fullname" . }} 8080:{{ .Values.service.port }}
+  open http://localhost:8080

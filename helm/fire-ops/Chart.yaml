@@ -1,0 +1,12 @@
+apiVersion: v2
+name: fire-ops
+description: A Kubernetes incident-response training game
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - kubernetes
+  - game
+  - training
+maintainers:
+  - name: FIRE OPS
